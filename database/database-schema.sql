@@ -1,3 +1,4 @@
+-- Active: 1796143611327@@127.0.0.1@5432@cbr_heritage
 -- database schema for CBR Heritage and Mural site
 
 CREATE TABLE users (
@@ -58,8 +59,10 @@ CREATE TABLE media_asset (
     credit              TEXT,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
     CONSTRAINT media_one_parent CHECK (
-        (heritage_site_id IS NOT NULL)::int + (street_artwork_id IS NOT NULL)::int = 1
-    )
+    (heritage_site_id IS NOT NULL AND street_artwork_id IS NULL)
+    OR
+    (heritage_site_id IS NULL AND street_artwork_id IS NOT NULL)
+)
 );
 
 CREATE INDEX idx_media_heritage_site  ON media_asset (heritage_site_id);
