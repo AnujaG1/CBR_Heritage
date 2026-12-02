@@ -25,7 +25,11 @@ def create_app():
 
     #Register API routes
     from app.routes.health import health_bp
+    from app.routes.heritage_sites import heritage_bp
+
     app.register_blueprint(health_bp)
+    app.register_blueprint(heritage_bp)
+
 
     @app.route("/")
     def home():
