@@ -8,12 +8,24 @@ from app.extensions import db, migrate
 def create_app():
     app = Flask(__name__)
 
+    # Load application configuration
     app.config.from_object(Config)
 
+    # Enable frontend communication
     CORS(app)
 
+    # for initializing extensions
     db.init_app(app)
+
+
+    # importing models from app so Flask-migrate can discover them
+    from app import models
+
     migrate.init_app(app, db)
+
+    #Register API routes
+    from app.routes.health import health_bp
+    app.register_blueprint(health_bp)
 
     @app.route("/")
     def home():
