@@ -363,3 +363,44 @@ def update_heritage_site(site_id):
         }
     }), 200
 
+
+# DELETE Method - Delete an existing heritage site 
+@heritage_bp.route("/api/heritage-sites/<site_id>", methods=["DELETE"])
+def delete_heritage_site(site_id):
+
+    #1. Validate the heritage site ID
+    try:
+        site_uuid = UUID(site_id)
+    except ValueError:
+        return jsonify({
+            "status": "error",
+            "message": "Invalid heritage site ID"
+        }), 400
+
+    # 2. Find the existing heritage site
+    site = HeritageSite.query.get(site_uuid)
+
+    if site is None:
+        return jsonify({
+            "status": "error",
+            "message": "Heritage site not found"
+        }), 404
+
+    # 3. Delete the heritage site
+    try:
+        db.session.delete(site)
+        db.session.commit()
+
+    except Exception:
+        db.session.rollback()
+
+        return jsonify({
+            "status": "error",
+            "message": "Failed to delete heritage site"
+        }), 500
+
+    # 4. Return success response
+    return jsonify({
+        "status": "success",
+        "message": "Heritage site deleted successfully"
+    }), 200
