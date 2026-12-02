@@ -5,26 +5,26 @@ from app.extensions import db
 class HeritageSite(db.Model):
     __tablename__ = "heritage_sites"
 
-    id = db.column(
+    id = db.Column(
         db.Uuid,
         primary_key=True,
         default=uuid.uuid4
     )
 
-    recognition_id = db.column(
+    recognition_id = db.Column(
         db.String,
         nullable=False
     )
 
     name = db.Column(
-        db.Sring,
+        db.String,
         nullable=False
     )
 
     short_description = db.Column(db.Text)
     historical_background = db.Column(db.Text)
     cultural_significance = db.Column(db.Text)
-    architectural_overview = db.column(db.Text)
+    architectural_overview = db.Column(db.Text)
     visitor_information = db.Column(db.Text)
 
     city = db.Column(db.String)

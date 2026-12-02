@@ -6,13 +6,13 @@ class StreetArtwork(db.Model):
 
     __tablename__ = "street_artworks"
 
-    id = db.Column(uuid4
+    id = db.Column(
         db.Uuid,
         primary_key=True,
         default=uuid.uuid4
     )
 
-    recognition_id = id.Column(db.String, nullable=False)
+    recognition_id = db.Column(db.String, nullable=False)
     title = db.Column(db.String, nullable=False)
 
     short_description = db.Column(db.Text)
@@ -26,4 +26,17 @@ class StreetArtwork(db.Model):
     artist_contact = db.Column(db.JSON)
 
     city = db.Column(db.String)
-    
+    country = db.Column(db.String)
+
+    latitude = db.Column(db.Numeric)
+    longitude = db.Column(db.Numeric)
+
+    address = db.Column(db.String)
+    created_year = db.Column(db.Integer)
+
+    created_at = db.Column(
+        db.DateTime(timezone=True),
+        nullable=False,
+        server_default=db.func.now()
+    )
+
