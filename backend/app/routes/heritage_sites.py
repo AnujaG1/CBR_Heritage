@@ -1,4 +1,5 @@
 from flask import Blueprint, jsonify, request
+from uuid import UUID
 
 from app.models.heritage_site import HeritageSite
 
@@ -39,7 +40,6 @@ def get_heritage_sites():
 
 
 # to retrive the single heritage site by ID
-from uuid import UUID
 @heritage_bp.route("/api/heritage-sites/<site_id>", methods=["GET"])
 
 def get_heritage_site(site_id):
