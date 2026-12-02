@@ -12,7 +12,7 @@ class StreetArtwork(db.Model):
         default=uuid.uuid4
     )
 
-    recognition_id = db.Column(db.String, nullable=False)
+    recognition_id = db.Column(db.String(255), nullable=False, unique=True)
     title = db.Column(db.String, nullable=False)
 
     short_description = db.Column(db.Text)
@@ -28,8 +28,8 @@ class StreetArtwork(db.Model):
     city = db.Column(db.String)
     country = db.Column(db.String)
 
-    latitude = db.Column(db.Numeric)
-    longitude = db.Column(db.Numeric)
+    latitude = db.Column(db.Numeric(9,6))
+    longitude = db.Column(db.Numeric(9,6))
 
     address = db.Column(db.String)
     created_year = db.Column(db.Integer)
