@@ -28,11 +28,14 @@ def create_app():
     from app.routes.heritage_sites import heritage_bp
     from app.routes.media_assets import media_bp
     from app.routes.street_artworks import street_artwork_bp
+    from app.routes.user_routes import user_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(heritage_bp)
     app.register_blueprint(media_bp)
     app.register_blueprint(street_artwork_bp)
+    app.register_blueprint(user_bp)
+
 
 
 
